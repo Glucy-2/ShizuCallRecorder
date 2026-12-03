@@ -83,6 +83,16 @@ enum class RecordingSource(
         isChannelSplitAllowed = false
     ),
 
+    MIC(
+        key            = "mic",
+        titleResId        = R.string.audio_source_mic,
+        descriptionResId  = R.string.audio_source_mic_description,
+        minApi            = 1,
+        maxApi            = null,
+        isDebugOnly       = false,
+        isChannelSplitAllowed = false
+    ),
+
     REMOTE_SUBMIX(
         key            = "remote-submix",
         titleResId        = R.string.audio_source_remote_submix,
@@ -119,6 +129,16 @@ enum class RecordingSource(
         titleResId        = R.string.audio_source_mic_voice_recognition_downlink,
         descriptionResId  = R.string.audio_source_mic_voice_recognition_downlink_description,
         minApi            = 7,
+        maxApi            = null,
+        isDebugOnly       = false,
+        isChannelSplitAllowed = true
+    ),
+
+    MIC_DOWNLINK(
+        key            = "mic-downlink",
+        titleResId        = R.string.audio_source_mic_downlink,
+        descriptionResId  = R.string.audio_source_mic_downlink_description,
+        minApi            = 1,
         maxApi            = null,
         isDebugOnly       = false,
         isChannelSplitAllowed = true

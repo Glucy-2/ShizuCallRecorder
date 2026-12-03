@@ -175,6 +175,13 @@
     <string name="call_detection_mode_notification_listener_title" translatable="false">Notification Listener</string>
     <string name="call_detection_mode_notification_listener_description">Detect calls from the notifications posted by apps. Full support of the CallStyle template and best effort generic detection. No app-specific support.</string>
     <string name="call_detection_mode_notification_listener_limited_support">It will work for all apps that use Android CallStyle notifications. Known contacts phone number will always be their primary phone number. For the package name, it will be valid for third-party apps that do self-managed calls, but will be your default dialer otherwise. Include a best-effort generic detection for third-party that do not use CallStyle.</string>
+    <string name="call_detection_mode_audio_mode_title" translatable="false">Audio Mode</string>
+    <string name="call_detection_mode_audio_mode_description">Detect VoIP calls of apps that do not use Android Telecom (e.g. QQ, WeChat) by watching the system audio mode. Keeps a silent notification running. No phone number or contact is available.</string>
+    <string name="settings_audio_mode_packages">Apps to record</string>
+    <string name="settings_audio_mode_packages_description">Package names, one per line. A call is recorded when one of these apps holds voice communication audio.</string>
+    <string name="audio_mode_monitor_channel_name">Call detection</string>
+    <string name="audio_mode_monitor_notification_title">Watching for VoIP calls</string>
+    <string name="audio_mode_monitor_notification_text">Recording starts when an allowed app begins a voice call.</string>
 
     <string name="settings_record_third_party_calls">Record third-party apps</string>
     <string name="settings_record_third_party_calls_description">Record calls from third-party apps. May result in silent or one-sided recordings.</string>
@@ -256,6 +263,9 @@
     <string name="audio_source_voice_recognition" translatable="false">Voice recognition mic</string>
     <string name="audio_source_voice_recognition_description">Microphone audio source tuned for voice recognition.</string>
 
+    <string name="audio_source_mic" translatable="false">Mic</string>
+    <string name="audio_source_mic_description">Plain microphone. Not silenced while a VoIP app records with the voice communication mic, but also picks up the other side from the earpiece.</string>
+
     <string name="audio_source_remote_submix" translatable="false">Remote submix</string>
     <string name="audio_source_remote_submix_description">Captures audio exactly as it is sent to the speakers. The device will stop making sound.</string>
 
@@ -273,6 +283,9 @@
 
     <string name="audio_source_mic_voice_recognition_downlink" translatable="false">Voice recognition mic + Downlink</string>
     <string name="audio_source_mic_voice_recognition_downlink_description">Records both sides of a phone call (mixing voice recognition mic + downlink) without any phone tones.</string>
+
+    <string name="audio_source_mic_downlink" translatable="false">Mic + Downlink</string>
+    <string name="audio_source_mic_downlink_description">Records both sides of a call (mixing mic + downlink). Use it for VoIP apps that silence the voice communication mic.</string>
 
     <!-- Settings Screen: Debug Section -->
     <string name="settings_debug_logging_enabled">Enable log recording</string>

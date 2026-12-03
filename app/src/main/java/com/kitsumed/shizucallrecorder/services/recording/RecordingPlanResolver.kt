@@ -116,6 +116,16 @@ class RecordingPlanResolver(
                 bitrate = bitrate
             )
 
+            RecordingSource.MIC -> RecordingPlan(
+                primary = CapturePlan.AudioRecord(
+                    MediaRecorder.AudioSource.MIC
+                ),
+                secondary = null,
+                isAudioChannelSplitEnabled = isAudioChannelSplitEnabled,
+                codec = codec,
+                bitrate = bitrate
+            )
+
             RecordingSource.REMOTE_SUBMIX -> RecordingPlan(
                 primary = CapturePlan.AudioRecord(
                     MediaRecorder.AudioSource.REMOTE_SUBMIX
@@ -153,6 +163,18 @@ class RecordingPlanResolver(
             RecordingSource.MIC_VOICE_RECOGNITION_DOWNLINK -> RecordingPlan(
                 primary = CapturePlan.AudioRecord(
                     MediaRecorder.AudioSource.VOICE_RECOGNITION
+                ),
+                secondary = CapturePlan.AudioRecord(
+                    MediaRecorder.AudioSource.VOICE_DOWNLINK
+                ),
+                isAudioChannelSplitEnabled = isAudioChannelSplitEnabled,
+                codec = codec,
+                bitrate = bitrate
+            )
+
+            RecordingSource.MIC_DOWNLINK -> RecordingPlan(
+                primary = CapturePlan.AudioRecord(
+                    MediaRecorder.AudioSource.MIC
                 ),
                 secondary = CapturePlan.AudioRecord(
                     MediaRecorder.AudioSource.VOICE_DOWNLINK
@@ -223,6 +245,17 @@ class RecordingPlanResolver(
                 bitrate = bitrate
             )
 
+            // Unlike VOICE_COMMUNICATION, the plain MIC source is not silenced while the VoIP app itself records with VOICE_COMMUNICATION.
+            RecordingSource.MIC -> RecordingPlan(
+                primary = CapturePlan.AudioRecord(
+                    MediaRecorder.AudioSource.MIC
+                ),
+                secondary = null,
+                isAudioChannelSplitEnabled = isAudioChannelSplitEnabled,
+                codec = codec,
+                bitrate = bitrate
+            )
+
             // In this specific case, we don't capture downlink via playback because it is intended to capture the whole speaker audio, without any opt-out possibility from apps.
             RecordingSource.REMOTE_SUBMIX -> RecordingPlan(
                 primary = CapturePlan.AudioRecord(
@@ -257,6 +290,16 @@ class RecordingPlanResolver(
             RecordingSource.MIC_VOICE_RECOGNITION_DOWNLINK -> RecordingPlan(
                 primary = CapturePlan.AudioRecord(
                     MediaRecorder.AudioSource.VOICE_RECOGNITION
+                ),
+                secondary = CapturePlan.AudioPlayback,
+                isAudioChannelSplitEnabled = isAudioChannelSplitEnabled,
+                codec = codec,
+                bitrate = bitrate
+            )
+
+            RecordingSource.MIC_DOWNLINK -> RecordingPlan(
+                primary = CapturePlan.AudioRecord(
+                    MediaRecorder.AudioSource.MIC
                 ),
                 secondary = CapturePlan.AudioPlayback,
                 isAudioChannelSplitEnabled = isAudioChannelSplitEnabled,
