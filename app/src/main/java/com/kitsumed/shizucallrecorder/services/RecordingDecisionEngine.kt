@@ -143,6 +143,11 @@ class RecordingDecisionEngine private constructor(context: Context) {
             return false
         }
 
+        if (!metadata.supportsNumberFilters) {
+            AppLogger.i( "Detection method provides no phone number, skipping number-based filters for incoming call")
+            return true
+        }
+
         if (isAnonymous && appPreferences.isIgnoreAnonymousIncomingEnabled()) {
             AppLogger.i( "Ignoring incoming call: call is anonymous")
             return false
@@ -181,6 +186,11 @@ class RecordingDecisionEngine private constructor(context: Context) {
         if (!appPreferences.isAutoRecordOutgoingEnabled()) {
             AppLogger.i( "Auto-record for outgoing call is disabled")
             return false
+        }
+
+        if (!metadata.supportsNumberFilters) {
+            AppLogger.i( "Detection method provides no phone number, skipping number-based filters for outgoing call")
+            return true
         }
 
         if (metadata.isCrossCountry && appPreferences.isIgnoreCrossCountryOutgoingEnabled()) {

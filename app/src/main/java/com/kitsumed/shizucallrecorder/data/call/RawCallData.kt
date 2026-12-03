@@ -19,6 +19,7 @@ import kotlinx.parcelize.Parcelize
  * @param osProvidedCallerName An optional contact/caller name provided by the OS, if any.
  * @param packageName An optional package name of the app associated with the call, if any. This can be used for special handling of calls from specific apps.
  * @param isCallAudioVoIpBased A boolean indicating whether the call audio is VoIP-based or not. This can be used to determine if special handling is needed for VoIP calls.
+ * @param supportsNumberFilters False when the detection method can never know the phone number (e.g. audio-mode detection), so number-based rules (anonymous, cross-country, contacts) must not apply.
  */
 @Parcelize
 data class RawCallData(
@@ -26,6 +27,7 @@ data class RawCallData(
     val direction: CallDirection,
     val osProvidedCallerName: String? = null,
     val packageName: String? = null,
-    val isCallAudioVoIpBased: Boolean = false
+    val isCallAudioVoIpBased: Boolean = false,
+    val supportsNumberFilters: Boolean = true
 ) : Parcelable
 

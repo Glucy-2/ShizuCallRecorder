@@ -27,6 +27,7 @@ import kotlinx.parcelize.Parcelize
  * @param isCrossCountry Whether the call is cross-country.
  * @param callerName The caller/contact name associated with the phone number in the user contacts, then fallback to Telecom/CallerID name, if available.
  * @param isCallAudioVoIpBased A boolean indicating whether the call audio is VoIP-based or not. This can be used to determine if special handling is needed for VoIP calls.
+ * @param supportsNumberFilters See [RawCallData.supportsNumberFilters].
  */
 @Parcelize
 data class EnrichedCallData(
@@ -36,7 +37,8 @@ data class EnrichedCallData(
     val isCrossCountry: Boolean = false,
     val callerName: String? = null,
     val packageName: String? = null,
-    val isCallAudioVoIpBased: Boolean = false
+    val isCallAudioVoIpBased: Boolean = false,
+    val supportsNumberFilters: Boolean = true
 ) : Parcelable {
 
     /**
@@ -67,6 +69,7 @@ data class EnrichedCallData(
                         callerName = base.osProvidedCallerName,
                         packageName = base.packageName,
                         isCallAudioVoIpBased = base.isCallAudioVoIpBased,
+                        supportsNumberFilters = base.supportsNumberFilters,
                     )
                 }
 
@@ -82,6 +85,7 @@ data class EnrichedCallData(
                         callerName = base.osProvidedCallerName,
                         packageName = base.packageName,
                         isCallAudioVoIpBased = base.isCallAudioVoIpBased,
+                        supportsNumberFilters = base.supportsNumberFilters,
                     )
                 }
 
@@ -108,6 +112,7 @@ data class EnrichedCallData(
                     callerName = callerName,
                     packageName = base.packageName,
                     isCallAudioVoIpBased = base.isCallAudioVoIpBased,
+                    supportsNumberFilters = base.supportsNumberFilters,
                 )
             }
 
