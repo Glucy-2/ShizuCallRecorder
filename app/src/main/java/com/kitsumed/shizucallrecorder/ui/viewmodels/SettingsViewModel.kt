@@ -77,6 +77,7 @@ interface SettingsActions {
     fun setFileNameTemplate(template: String)
     fun setCallDetectionMode(mode: CallDetectionMode)
     fun setRecordThirdPartyCalls(enabled: Boolean)
+    fun setAudioModePackages(packages: Set<String>)
     fun setPostRecordingFileNotification(enabled: Boolean)
     fun setOverlayEnabled(enabled: Boolean)
     fun setPlaybackCaptureAllowed(enabled: Boolean)
@@ -431,6 +432,14 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
      */
     override fun setRecordThirdPartyCalls(enabled: Boolean) {
         preferences.setRecordThirdPartyCallsEnabled(enabled)
+        refresh()
+    }
+
+    /**
+     * Sets the packages whose voice-communication audio starts a recording in the audio mode call detection.
+     */
+    override fun setAudioModePackages(packages: Set<String>) {
+        preferences.setAudioModePackages(packages)
         refresh()
     }
 

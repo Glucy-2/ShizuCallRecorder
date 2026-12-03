@@ -41,6 +41,9 @@
     <!-- Required so Android OS accepts our InCallService, we will later get the permission with AppOps -->
     <uses-permission android:name="android.permission.MANAGE_ONGOING_CALLS" />
 
+    <!-- Audio mode call detection: restart the monitor service after a reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:name=".ShizuApplication"
         android:allowBackup="true"
@@ -118,6 +121,27 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.PHONE_STATE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Audio mode call detection: audio mode changes are not broadcast, this service keeps the listener alive -->
+        <service
+            android:name=".services.callDetection.audioMode.AudioModeMonitorService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Call detection: listens to audio mode changes to detect VoIP calls of apps that do not use Android Telecom." />
+        </service>
+
+        <!-- Enabled by CallDetectionOrchestrator only while the audio mode detection is selected -->
+        <receiver
+            android:name=".services.callDetection.audioMode.AudioModeBootReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
 

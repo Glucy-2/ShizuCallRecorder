@@ -36,6 +36,7 @@ class ShellService : IShellService.Stub {
     private val isInitialized = AtomicBoolean(false)
     private val recordingEngine by lazy { ShellRecordingEngine() }
     private val commandExecutor by lazy { ShellCommandExecutor() }
+    private val voiceCommunicationInspector by lazy { VoiceCommunicationInspector() }
 
     // ---- Shizuku-required constructors
 
@@ -117,6 +118,11 @@ class ShellService : IShellService.Stub {
     override fun grantRole(packageName: String, roleName: String, userProfileId: Int): Boolean = clearIdentity {
         ensureInitialized()
         return commandExecutor.grantRole(packageName, roleName, userProfileId)
+    }
+
+    override fun getActiveVoiceCommunicationPackages(): Array<String> = clearIdentity {
+        ensureInitialized()
+        return voiceCommunicationInspector.getActivePackages()
     }
 
 

@@ -553,6 +553,7 @@ private fun RecordingSection(
     val recordingFolderLabel = remember(updateTrigger) { SafHelper.getFolderDisplayNameOrNull(context, preferences.getRecordingFolderUri()) }
     val callDetectionMode = remember(updateTrigger) { preferences.getCallDetectionMode() }
     val recordThirdPartyCalls = remember(updateTrigger) { preferences.isRecordThirdPartyCallsEnabled() }
+    val audioModePackages = remember(updateTrigger) { preferences.getAudioModePackages() }
     val fileNameFormat = remember(updateTrigger) { preferences.getFileNameTemplate() }
     val postRecordingFileNotifications = remember(updateTrigger) { preferences.isPostRecordingFileActionsNotificationEnabled() }
     val isVibrationEnabled = remember(updateTrigger) { preferences.isVibrationEnabled() }
@@ -614,6 +615,29 @@ private fun RecordingSection(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                         title = stringResource(R.string.settings_call_detection_method_warning_title),
                         message = stringResource(R.string.call_detection_mode_phonestate_limited_support)
+                    )
+                }
+                CallDetectionMode.AudioMode -> {
+                    // Keyed on nothing: re-sorting the saved set while the user types would move the cursor.
+                    var textState by remember { mutableStateOf(audioModePackages.sorted().joinToString("\n")) }
+
+                    LaunchedEffect(textState) {
+                        delay(500.milliseconds)
+                        val packages = textState.split('\n', ',', ' ').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+                        if (packages != audioModePackages) {
+                            actions.setAudioModePackages(packages)
+                        }
+                    }
+
+                    OutlinedTextField(
+                        value = textState,
+                        onValueChange = { textState = it },
+                        label = { Text(stringResource(R.string.settings_audio_mode_packages)) },
+                        supportingText = { Text(stringResource(R.string.settings_audio_mode_packages_description)) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                        minLines = 2,
                     )
                 }
                 //CallDetectionMode.NotificationListener -> {} // TODO: Add comment?
@@ -1276,6 +1300,7 @@ private fun SettingsScreenPreview() {
             override fun setFileNameTemplate(template: String) {}
             override fun setCallDetectionMode(mode: CallDetectionMode) {}
             override fun setRecordThirdPartyCalls(enabled: Boolean) {}
+            override fun setAudioModePackages(packages: Set<String>) {}
             override fun setPostRecordingFileNotification(enabled: Boolean) {}
             override fun setOverlayEnabled(enabled: Boolean) {}
             override fun setPlaybackCaptureAllowed(enabled: Boolean) {}

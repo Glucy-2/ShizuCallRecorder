@@ -77,6 +77,14 @@ interface IShellService {
     boolean grantRole(String packageName, String roleName, int userProfileId) = 8;
 
     /**
+     * Lists the packages that currently hold voice-communication audio: an active player with
+     * USAGE_VOICE_COMMUNICATION or an active recorder using the VOICE_COMMUNICATION source.
+     * The client of these configurations is only visible to MODIFY_AUDIO_ROUTING holders, hence the shell process.
+     * @return The package names, possibly empty.
+    */
+    String[] getActiveVoiceCommunicationPackages() = 9;
+
+    /**
      * Called by Shizuku when it wants to shut down this user service.
      * MUST call [kotlin.system.exitProcess] so the entire shell process is terminated.
      * This is the special transaction code used by Shizuku to "destroy" the process.

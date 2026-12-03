@@ -85,6 +85,16 @@ enum class CallDetectionMode(
                 )
             ),
         )
+    ),
+    AudioMode(
+        key = "AudioMode",
+        // Android 14 (API 34): the shell gains CAPTURE_VOICE_COMMUNICATION_OUTPUT, without it the VoIP downlink cannot be captured.
+        minApi = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
+        maxApi = Int.MAX_VALUE,
+        titleResId = R.string.call_detection_mode_audio_mode_title,
+        descriptionResId = R.string.call_detection_mode_audio_mode_description,
+        // Only wakes the process at boot. AudioModeMonitorService itself is started and stopped by CallDetectionOrchestrator.
+        componentClassName = "com.kitsumed.shizucallrecorder.services.callDetection.audioMode.AudioModeBootReceiver",
     );
 
     /**

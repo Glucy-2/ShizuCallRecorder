@@ -12,6 +12,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import com.kitsumed.shizucallrecorder.data.AppPreferences
+import com.kitsumed.shizucallrecorder.services.callDetection.audioMode.AudioModeMonitorService
 import com.kitsumed.shizucallrecorder.utils.AppLogger
 
 /**
@@ -34,6 +35,24 @@ class CallDetectionOrchestrator(private val context: Context) {
         CallDetectionMode.entries.forEach { mode ->
             val shouldEnable = (mode == activeMode)
             setComponentState(mode.componentClassName, shouldEnable)
+        }
+        syncAudioModeMonitor(activeMode)
+    }
+
+    /**
+     * Audio mode changes are not broadcast, so [CallDetectionMode.AudioMode] needs a running listener: start it when the mode is active, stop it otherwise.
+     */
+    private fun syncAudioModeMonitor(activeMode: CallDetectionMode) {
+        if (activeMode != CallDetectionMode.AudioMode) {
+            AudioModeMonitorService.stop(appContext)
+            return
+        }
+        try {
+            AudioModeMonitorService.start(appContext)
+        } catch (e: IllegalStateException) {
+            // ForegroundServiceStartNotAllowedException: the process was started in the background for another reason.
+            // The boot receiver or the next app launch will start the monitor.
+            AppLogger.w( "Audio mode monitor could not be started from the background", e)
         }
     }
 
